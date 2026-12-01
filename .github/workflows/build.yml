@@ -47,7 +47,9 @@ jobs:
       - name: Verify Custom Icon
         run: |
           test -s assets/icon/app_icon.png
-          file assets/icon/app_icon.png
+          test -s assets/icon/app_icon_background.png
+          test -s assets/icon/app_icon_foreground.png
+          file assets/icon/app_icon.png assets/icon/app_icon_background.png assets/icon/app_icon_foreground.png
 
       - name: Get Dependencies
         run: flutter pub get
@@ -60,6 +62,11 @@ jobs:
           test -f android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-hdpi/ic_launcher.png
           test -f android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          rm -f android/app/src/main/res/mipmap-*/ic_launcher_round.png
 
       - name: Build Release APK
         run: flutter build apk --release

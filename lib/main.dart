@@ -128,6 +128,8 @@ class _SnakeGamePageState extends State<SnakeGamePage> {
   Future<void> loadBanner() async {
     if (kIsWeb || !mounted || bannerLoading) return;
 
+    final int width = MediaQuery.of(context).size.width.round();
+
     bannerTimer?.cancel();
     await bannerStateSubscription?.cancel();
     await bannerEventSubscription?.cancel();
@@ -135,6 +137,7 @@ class _SnakeGamePageState extends State<SnakeGamePage> {
     bannerAd?.destroy();
     bannerAd = null;
 
+    if (!mounted) return;
     setState(() {
       bannerLoading = true;
       bannerReady = false;
@@ -142,7 +145,6 @@ class _SnakeGamePageState extends State<SnakeGamePage> {
     });
 
     try {
-      final int width = MediaQuery.of(context).size.width.round();
       final BannerAd banner = BannerAd(
         adSize: BannerAdSize.sticky(width: width),
       );

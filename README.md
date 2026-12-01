@@ -8,4 +8,4 @@ Classic arcade Snake game built with Flutter.
 - Score and Best Score tracking
 - Swipe gestures, on-screen D-pad controls, and keyboard navigation (`Arrow` keys / `WASD`, `Space` to start/pause)
 - Pause, resume, new game, and rewarded-revive support (Yandex Mobile Ads on mobile)
-- Custom game launcher icon configured for web/PWA (`web/icons/`, `web/manifest.json`) and bundled at `assets/icon/app_icon.png`
+- Matched opaque 512×512 store icon (`assets/icon/app_icon.png`) and 1024×1024 adaptive icon layers (`assets/icon/app_icon_background.png`, `assets/icon/app_icon_foreground.png`) configured for Android / Huawei AppGallery Connect and web/PWA (`web/icons/`, `web/manifest.json`)
